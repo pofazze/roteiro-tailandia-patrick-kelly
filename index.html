@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0F4D45">
+<title>Tailândia 2026 · Patrick & Kelly — Guia da Viagem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF6EC; --cream2:#F4ECDD; --paper:#FFFFFF;
+    --emerald:#0F4D45; --emerald2:#13635A; --emerald-soft:#E6F0EC;
+    --gold:#B8924A; --gold-soft:#F2E7CE;
+    --coral:#D9694B; --coral-soft:#FBE7DF;
+    --ink:#232B27; --muted:#6C766F; --line:#E7DECB;
+    --shadow:0 10px 30px rgba(15,77,69,.10); --shadow-sm:0 4px 14px rgba(15,77,69,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px}
+  h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;background:rgba(251,246,236,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 18px;scrollbar-width:none}
+  nav .wrap::-webkit-scrollbar{display:none}
+  nav a{flex:0 0 auto;font-size:13px;font-weight:600;color:var(--emerald);text-decoration:none;padding:7px 13px;border-radius:999px;background:var(--emerald-soft);white-space:nowrap}
+  nav a:active{background:var(--emerald);color:#fff}
+
+  /* HERO */
+  header.hero{background:linear-gradient(160deg,#0F4D45 0%,#13635A 55%,#1B7A6B 100%);color:#fff;position:relative;overflow:hidden;padding:54px 0 46px}
+  header.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 15%,rgba(184,146,74,.30),transparent 45%),radial-gradient(circle at 10% 90%,rgba(217,105,75,.22),transparent 42%);pointer-events:none}
+  .hero .wrap{position:relative;z-index:2}
+  .kicker{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-soft);font-weight:600;margin-bottom:14px}
+  .hero h1{font-size:clamp(38px,11vw,62px);font-weight:600;line-height:1.02;letter-spacing:-.02em}
+  .hero h1 em{font-style:italic;color:#F2D79B}
+  .hero .sub{margin-top:14px;font-size:16px;color:#DCEAE5;max-width:46ch}
+  .hero .dates{margin-top:22px;display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:9px 16px;border-radius:999px;font-size:14px;font-weight:600}
+
+  /* STATS */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:-26px auto 0;position:relative;z-index:5}
+  .stat{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 8px;text-align:center;box-shadow:var(--shadow-sm)}
+  .stat b{display:block;font-family:'Fraunces',serif;font-size:24px;color:var(--emerald);line-height:1}
+  .stat span{font-size:11px;color:var(--muted);font-weight:500;display:block;margin-top:5px}
+
+  section{padding:38px 0 8px}
+  .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:6px}
+  h2.title{font-size:27px;font-weight:600;letter-spacing:-.01em;margin-bottom:4px}
+  .lead{color:var(--muted);font-size:15px;margin-bottom:20px}
+
+  /* ROUTE STEPPER */
+  .route{display:flex;align-items:stretch;gap:0;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 10px;box-shadow:var(--shadow-sm);overflow-x:auto}
+  .route .node{flex:1 0 auto;text-align:center;padding:0 8px;min-width:78px}
+  .route .dot{font-size:22px}
+  .route .nm{font-weight:700;font-size:13px;margin-top:4px;color:var(--emerald)}
+  .route .nn{font-size:11px;color:var(--muted)}
+  .route .arr{display:flex;align-items:center;color:var(--gold);font-size:13px;flex:0 0 auto;padding-top:18px}
+
+  /* TIMELINE */
+  .day{display:flex;gap:14px;padding:14px 0;border-bottom:1px dashed var(--line)}
+  .day:last-child{border-bottom:none}
+  .day .date{flex:0 0 58px;text-align:center}
+  .day .date .d{font-family:'Fraunces',serif;font-size:22px;font-weight:600;color:var(--emerald);line-height:1}
+  .day .date .m{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+  .day .body{flex:1}
+  .pill{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;margin-bottom:4px}
+  .p-bkk{background:var(--gold-soft);color:#7A5C16}
+  .p-phk{background:var(--coral-soft);color:#A23E22}
+  .p-pp{background:var(--emerald-soft);color:#0F4D45}
+  .day .what{font-size:14.5px}
+  .day .move{font-size:12.5px;color:var(--coral);font-weight:600;margin-top:2px}
+
+  /* HOTEL CARDS */
+  .hotel{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--emerald);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:var(--shadow-sm)}
+  .hotel.bkk{border-left-color:var(--gold)}
+  .hotel.phk{border-left-color:var(--coral)}
+  .hotel.pp{border-left-color:var(--emerald)}
+  .hotel .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+  .hotel h3{font-size:19px;font-weight:600;line-height:1.15}
+  .hotel .stars{color:var(--gold);font-size:13px;letter-spacing:1px}
+  .hotel .when{display:inline-block;background:var(--emerald-soft);color:var(--emerald);font-weight:700;font-size:12.5px;padding:4px 11px;border-radius:999px;margin:8px 0}
+  .hotel .addr{font-size:13.5px;color:var(--muted);margin-bottom:10px}
+  .hotel .addr b{color:var(--ink)}
+  .hotel .note{font-size:13px;background:var(--cream2);border-radius:10px;padding:9px 12px;margin-bottom:12px}
+  .meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12.5px;margin-bottom:12px}
+  .meta div{background:var(--cream);border:1px solid var(--line);border-radius:9px;padding:7px 10px}
+  .meta span{color:var(--muted);display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em}
+  .meta b{font-variant-numeric:tabular-nums;font-size:14px}
+  .btn{display:inline-flex;align-items:center;gap:7px;background:var(--emerald);color:#fff;text-decoration:none;font-weight:600;font-size:13.5px;padding:10px 16px;border-radius:11px}
+  .btn:active{background:var(--emerald2)}
+
+  /* FLIGHTS */
+  .fcard{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow-sm)}
+  .fcard h3{font-size:16px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .leg{display:grid;grid-template-columns:1fr auto;gap:6px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+  .leg:last-child{border-bottom:none}
+  .leg .rt{font-weight:600}
+  .leg .tm{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums;font-size:12.5px}
+  .leg .fl{font-size:11px;color:var(--gold);font-weight:700}
+
+  /* ALERTS */
+  .alert{border-radius:14px;padding:15px 17px;margin-bottom:12px;font-size:14px;border:1px solid}
+  .alert.red{background:var(--coral-soft);border-color:#E6B7A6}
+  .alert.gold{background:var(--gold-soft);border-color:#E2CE9C}
+  .alert.green{background:var(--emerald-soft);border-color:#BFD9CF}
+  .alert b{display:block;margin-bottom:3px;font-size:14.5px}
+
+  /* TIPS */
+  .tip{display:flex;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+  .tip:last-child{border-bottom:none}
+  .tip .ic{font-size:20px;flex:0 0 26px}
+  .tip b{font-size:14.5px}
+  .tip p{font-size:13.5px;color:var(--muted)}
+
+  footer{background:var(--emerald);color:#CFE3DC;text-align:center;padding:34px 18px;margin-top:40px}
+  footer .h{font-family:'Fraunces',serif;color:#fff;font-size:22px;margin-bottom:6px}
+  footer small{display:block;margin-top:12px;font-size:11.5px;color:#8FB3A9}
+  .divider{height:1px;background:var(--line);margin:6px 0 0}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a href="#visao">Visão geral</a>
+  <a href="#dias">Dia a dia</a>
+  <a href="#hoteis">Hotéis</a>
+  <a href="#voos">Voos</a>
+  <a href="#alertas">Atenção</a>
+  <a href="#dicas">Dicas</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker">A Viagem do Ano · 2026</div>
+  <h1>Tailândia<br><em>Patrick & Kelly</em></h1>
+  <p class="sub">Bangkok, Phuket e as ilhas de Phi Phi. Guia completo da viagem — tudo o que já está fechado, na palma da mão.</p>
+  <div class="dates">🗓️ 07 a 23 de julho de 2026</div>
+</div></header>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><b>13</b><span>noites na Tailândia</span></div>
+    <div class="stat"><b>3</b><span>bases</span></div>
+    <div class="stat"><b>4</b><span>hotéis</span></div>
+    <div class="stat"><b>2</b><span>voos internos</span></div>
+  </div>
+</div>
+
+<!-- VISÃO GERAL -->
+<section id="visao"><div class="wrap">
+  <div class="eyebrow">O trajeto</div>
+  <h2 class="title">Visão geral</h2>
+  <p class="lead">Chegada e saída por Bangkok. Lado Andaman: praias, ilhas e a vila de Phi Phi.</p>
+  <div class="route">
+    <div class="node"><div class="dot">🏙️</div><div class="nm">Bangkok</div><div class="nn">4 noites</div></div>
+    <div class="arr">✈️</div>
+    <div class="node"><div class="dot">🏖️</div><div class="nm">Phuket</div><div class="nn">3 noites · Kata</div></div>
+    <div class="arr">⛴️</div>
+    <div class="node"><div class="dot">🏝️</div><div class="nm">Koh Phi Phi</div><div class="nn">5 noites</div></div>
+    <div class="arr">✈️</div>
+    <div class="node"><div class="dot">🛫</div><div class="nm">Bangkok</div><div class="nn">1 noite</div></div>
+  </div>
+</div></section>
+
+<!-- DIA A DIA -->
+<section id="dias"><div class="wrap">
+  <div class="eyebrow">Roteiro</div>
+  <h2 class="title">Dia a dia</h2>
+  <p class="lead">Onde você dorme em cada noite e o destaque do dia.</p>
+
+  <div class="day"><div class="date"><div class="d">09</div><div class="m">qui</div></div><div class="body"><span class="pill p-bkk">Bangkok · Eastin</span><div class="what">Chegada às 06:20 — descanso, primeiro rooftop, jet lag de leve.</div></div></div>
+  <div class="day"><div class="date"><div class="d">10</div><div class="m">sex</div></div><div class="body"><span class="pill p-bkk">Bangkok</span><div class="what">Grand Palace, Wat Pho e Wat Arun. Templos clássicos.</div></div></div>
+  <div class="day"><div class="date"><div class="d">11</div><div class="m">sáb</div></div><div class="body"><span class="pill p-bkk">Bangkok</span><div class="what">Feira de Chatuchak + balada em Sukhumvit / Thonglor.</div></div></div>
+  <div class="day"><div class="date"><div class="d">12</div><div class="m">dom</div></div><div class="body"><span class="pill p-bkk">Bangkok</span><div class="what">IconSiam, spa e compras. Último dia na capital.</div></div></div>
+  <div class="day"><div class="date"><div class="d">13</div><div class="m">seg</div></div><div class="body"><span class="pill p-phk">Phuket · Kata</span><div class="move">✈️ FD4124 · BKK 08:00 → Phuket 09:30</div><div class="what">Check-in no Malisa, Kata Beach. Tarde de praia.</div></div></div>
+  <div class="day"><div class="date"><div class="d">14</div><div class="m">ter</div></div><div class="body"><span class="pill p-phk">Phuket</span><div class="what">Kata Beach, Big Buddha, pôr do sol no Promthep Cape.</div></div></div>
+  <div class="day"><div class="date"><div class="d">15</div><div class="m">qua</div></div><div class="body"><span class="pill p-phk">Phuket</span><div class="what">Old Town (sino-portuguesa) + praia.</div></div></div>
+  <div class="day"><div class="date"><div class="d">16</div><div class="m">qui</div></div><div class="body"><span class="pill p-pp">Koh Phi Phi · SAii</span><div class="move">⛴️ Balsa Phuket → Phi Phi · transfer de barco do resort</div><div class="what">Check-in no SAii (Loh Bakao). Praia privativa.</div></div></div>
+  <div class="day"><div class="date"><div class="d">17</div><div class="m">sex</div></div><div class="body"><span class="pill p-pp">Koh Phi Phi</span><div class="what">Maya Bay, Pileh Lagoon e snorkel.</div></div></div>
+  <div class="day"><div class="date"><div class="d">18</div><div class="m">sáb</div></div><div class="body"><span class="pill p-pp">Koh Phi Phi</span><div class="what">Viewpoint, praias escondidas, relax.</div></div></div>
+  <div class="day"><div class="date"><div class="d">19</div><div class="m">dom</div></div><div class="body"><span class="pill p-pp">Koh Phi Phi</span><div class="what">Passeio de barco. 🏆 Final da Copa de madrugada (~2h, dia 20).</div></div></div>
+  <div class="day"><div class="date"><div class="d">20</div><div class="m">seg</div></div><div class="body"><span class="pill p-pp">Koh Phi Phi</span><div class="what">Último dia de ilha.</div></div></div>
+  <div class="day"><div class="date"><div class="d">21</div><div class="m">ter</div></div><div class="body"><span class="pill p-pp">→</span> <span class="pill p-bkk">Bangkok · Grand BS</span><div class="move">⚠️ Speedboat CEDO Phi Phi → Phuket + ✈️ FD4111 · HKT 13:35 → BKK 14:55</div><div class="what">Noite perto do aeroporto Suvarnabhumi.</div></div></div>
+  <div class="day"><div class="date"><div class="d">22</div><div class="m">qua</div></div><div class="body"><span class="pill p-bkk">Voo de volta</span><div class="move">✈️ QR839 · BKK 09:55 (chega João Pessoa 23/07, 15:55)</div></div></div>
+</div></section>
+
+<!-- HOTÉIS -->
+<section id="hoteis"><div class="wrap">
+  <div class="eyebrow">Onde dormir</div>
+  <h2 class="title">Hotéis confirmados</h2>
+  <p class="lead">Todos reservados. Toque em "Ver no Maps" pra abrir a localização.</p>
+
+  <div class="hotel bkk">
+    <div class="top"><h3>Eastin Grand Hotel Phayathai</h3><div class="stars">★★★★★</div></div>
+    <div class="when">09 → 13 jul · 4 noites · Bangkok</div>
+    <div class="addr"><b>Phayathai Rd, Ratchathewi, Bangkok 10400.</b> Passarela direta pra estação Phaya Thai (BTS + trem do aeroporto).</div>
+    <div class="note">🥂 Quarto com <b>Lounge Executivo</b>: café da manhã + happy hour (17:30–19:30) + lavanderia 3 peças/dia.</div>
+    <div class="meta">
+      <div><span>Telefone</span><b>+66 2 483 2899</b></div>
+      <div><span>Hóspedes</span><b>2 adultos</b></div>
+    </div>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Eastin%20Grand%20Hotel%20Phayathai%20Bangkok">📍 Ver no Maps</a>
+  </div>
+
+  <div class="hotel phk">
+    <div class="top"><h3>Malisa Villa Suites</h3><div class="stars">★★★★★</div></div>
+    <div class="when">13 → 16 jul · 3 noites · Phuket / Kata</div>
+    <div class="addr"><b>40/36 Kata Road, Kata Beach, 83100 — Phuket.</b> Praia de Kata, sudoeste da ilha.</div>
+    <div class="meta">
+      <div><span>Telefone</span><b>+66 76 284 760</b></div>
+      <div><span>Hóspedes</span><b>2 adultos</b></div>
+    </div>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Malisa%20Villa%20Suites%20Kata%20Beach%20Phuket">📍 Ver no Maps</a>
+  </div>
+
+  <div class="hotel pp">
+    <div class="top"><h3>SAii Phi Phi Island Village</h3><div class="stars">★★★★★</div></div>
+    <div class="when">16 → 21 jul · 5 noites · Koh Phi Phi</div>
+    <div class="addr"><b>Loh Bakao, costa leste de Phi Phi Don, Krabi 81000.</b> Resort isolado — <b>acesso só de barco</b> (combinar transfer com o resort).</div>
+    <div class="note">🛥️ Avisar o resort com antecedência pra agendar o barco — principalmente na <b>saída do dia 21</b> (dia do voo).</div>
+    <div class="meta">
+      <div><span>Telefone</span><b>+66 76 360 600</b></div>
+      <div><span>Hóspedes</span><b>2 adultos</b></div>
+    </div>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=SAii%20Phi%20Phi%20Island%20Village">📍 Ver no Maps</a>
+  </div>
+
+  <div class="hotel bkk">
+    <div class="top"><h3>Grand BS Airport Hotel Suvarnabhumi</h3><div class="stars">★★★★</div></div>
+    <div class="when">21 → 22 jul · 1 noite · Bangkok (aeroporto)</div>
+    <div class="addr"><b>Lat Krabang, Bangkok 10520.</b> Colado no aeroporto Suvarnabhumi (tem shuttle). Perfeito pro voo das 09:55.</div>
+    <div class="meta">
+      <div><span>Telefone</span><b>+66 2 727 1997</b></div>
+      <div><span>Hóspedes</span><b>2 adultos</b></div>
+    </div>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Grand%20BS%20Airport%20Hotel%20Suvarnabhumi">📍 Ver no Maps</a>
+  </div>
+</div></section>
+
+<!-- VOOS -->
+<section id="voos"><div class="wrap">
+  <div class="eyebrow">No ar</div>
+  <h2 class="title">Voos</h2>
+  <p class="lead">Internacional Qatar (via Doha) e os internos da Thai AirAsia.</p>
+
+  <div class="fcard">
+    <h3>✈️ Internos — Thai AirAsia</h3>
+    <div class="leg"><div><div class="fl">FD4124</div><div class="rt">Bangkok (BKK) → Phuket (HKT)</div></div><div class="tm">seg 13/07<br>08:00 → 09:30</div></div>
+    <div class="leg"><div><div class="fl">FD4111</div><div class="rt">Phuket (HKT) → Bangkok (BKK)</div></div><div class="tm">ter 21/07<br>13:35 → 14:55</div></div>
+  </div>
+
+  <div class="fcard">
+    <h3>🛫 Internacional — IDA · Qatar</h3>
+    <div class="leg"><div class="rt">João Pessoa → São Paulo (GRU)</div><div class="tm">ter 07/07<br>13:05 → 16:35</div></div>
+    <div class="leg"><div class="rt">São Paulo (GRU) → Doha</div><div class="tm">ter 07/07<br>20:30 → 16:50⁺¹</div></div>
+    <div class="leg"><div class="rt">Doha → Bangkok (Suvarnabhumi)</div><div class="tm">qua 08/07<br>19:25 → 06:20⁺¹</div></div>
+  </div>
+
+  <div class="fcard">
+    <h3>🛬 Internacional — VOLTA · Qatar</h3>
+    <div class="leg"><div class="rt">Bangkok (BKK) → Doha</div><div class="tm">qua 22/07<br>09:55 → 12:30</div></div>
+    <div class="leg"><div class="rt">Doha → São Paulo (GRU)</div><div class="tm">qui 23/07<br>00:05 → 08:40</div></div>
+    <div class="leg"><div class="rt">São Paulo (GRU) → João Pessoa</div><div class="tm">qui 23/07<br>12:45 → 15:55</div></div>
+  </div>
+  <p class="lead" style="margin-top:10px;font-size:13px">2 malas despachadas por pessoa · chegar <b>3h antes</b> no aeroporto. <em>(Códigos de reserva, check-in e PINs ficam no Notion privado.)</em></p>
+</div></section>
+
+<!-- ALERTAS -->
+<section id="alertas"><div class="wrap">
+  <div class="eyebrow">Ponto de atenção</div>
+  <h2 class="title">O que não pode falhar</h2>
+  <div class="alert red"><b>⚠️ Dia 21/07 é o mais crítico</b>Balsa de Phi Phi pra Phuket + voo no mesmo dia. Check-out do SAii é 06:00–11:00 e o voo sai 13:35. <b>Pegue speedboat cedo</b> (não a balsa lenta) e agende o barco do resort com antecedência.</div>
+  <div class="alert gold"><b>🌧️ Julho = monção no Andaman</b>Pode pegar mar agitado e tour de lancha cancelado. Tenha plano B em terra. Balsas grandes raramente cancelam.</div>
+  <div class="alert green"><b>🏆 Copa do Mundo durante a viagem</b>A final é 19/07 (madrugada de 20/07 na Tailândia, ~2h). Jogos são de madrugada/manhã no fuso de lá. Em Phi Phi, confira se o resort transmite.</div>
+</div></section>
+
+<!-- DICAS -->
+<section id="dicas"><div class="wrap">
+  <div class="eyebrow">Bom saber</div>
+  <h2 class="title">Dicas práticas</h2>
+  <div class="divider"></div>
+  <div class="tip"><div class="ic">🚗</div><div><b>Locomoção: use o Grab</b><p>É o "Uber" da Tailândia, preço fixo no app. Evite tuk-tuk/táxi de turista (caríssimo).</p></div></div>
+  <div class="tip"><div class="ic">⛴️</div><div><b>Balsas: comprar na hora</b><p>Tranquilo nos dias normais. Só o dia 21 exige speedboat cedo (dia do voo).</p></div></div>
+  <div class="tip"><div class="ic">🥂</div><div><b>Eastin: aproveitem o Lounge</b><p>Happy hour 17:30–19:30 com bebidas e canapés — quase um jantar. E lavanderia grátis 3 peças/dia.</p></div></div>
+  <div class="tip"><div class="ic">💸</div><div><b>Dinheiro</b><p>Baht (THB). Leve cartão sem IOF e algum dinheiro pra píeres, tuk-tuk e gorjetas.</p></div></div>
+  <div class="tip"><div class="ic">🔌</div><div><b>Tomada & SIM</b><p>Tomada tipo A/C (mesma do Brasil em boa parte). eSIM (Airalo) resolve internet na chegada.</p></div></div>
+  <div class="tip"><div class="ic">🗺️</div><div><b>Lista no Google Maps</b><p>Todos os lugares estão salvos na lista <b>"Trip Tailândia"</b> (Salvos no app).</p></div></div>
+</div></section>
+
+<footer>
+  <div class="h">Boa viagem, Patrick & Kelly 🌴</div>
+  <div>Tailândia · 07–23 de julho de 2026</div>
+  <small>Guia gerado para a viagem · atualizado em 25/05/2026</small>
+</footer>
+
+</body>
+</html>
